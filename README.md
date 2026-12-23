@@ -1,26 +1,33 @@
-This is a Kotlin Multiplatform project targeting Android.
+# Тестовое приложение — счётчик
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+Учебный проект по курсу «Разработка мобильных приложений». Написан на Kotlin с использованием Compose Multiplatform, целевая платформа — Android.
 
-### Running the apps
+## Функционал
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+- Отображение текущего значения счётчика, начальное значение — 0.
+- Кнопка «Увеличить» прибавляет единицу.
+- Кнопка «Сбросить» возвращает значение к нулю.
+- Интерфейс обновляется при изменении состояния счётчика.
 
-- Android app: `./gradlew :androidApp:assembleDebug`
+## Как собрать и запустить
 
-### Running tests
+1. Клонировать репозиторий и открыть его в Android Studio.
+2. Дождаться синхронизации Gradle. Для проекта используется Android SDK 37 (minor API 1), минимальная версия устройства — API 24.
+3. Выбрать конфигурацию `androidApp`, подключить Android-устройство или запустить эмулятор через Device Manager.
+4. Нажать **Run**.
 
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
+Сборка APK через Gradle:
 
-- Android tests: `./gradlew :shared:testAndroidHostTest`
+```bash
+./gradlew :androidApp:assembleDebug
+```
 
----
+На Windows: `gradlew.bat :androidApp:assembleDebug`.
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+Код интерфейса: [`App.kt`](shared/src/commonMain/kotlin/com/example/myapplication/App.kt).
+
+## Скриншот запуска
+
+Приложение запущено в Android-эмуляторе. На скриншоте видны код и интерфейс приложения.
+
+![Счётчик в Android Studio](screenshots/android-studio.png)
